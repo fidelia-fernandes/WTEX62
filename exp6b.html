@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GST Calculator</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 400px;
+    }
+    h2 {
+      color: #2563eb;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      text-align: left;
+      margin-left: 30px;
+      margin-top: 10px;
+    }
+    input, select {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      text-align: center;
+    }
+    .results {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 25px;
+    }
+    .card {
+      background-color: #eef2ff;
+      padding: 15px;
+      border-radius: 10px;
+      width: 100px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .card b {
+      display: block;
+      margin-bottom: 5px;
+      color: #374151;
+    }
+    button {
+      background-color: #2563eb;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+      width: 80%;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>GST Calculator</h2>
+
+    <label for="amount">Amount:</label>
+    <input type="number" id="amount" placeholder="Enter amount">
+
+    <label for="gst">GST (%):</label>
+    <select id="gst">
+      <option value="">-- Select GST --</option>
+      <option value="3">3%</option>
+      <option value="5">5%</option>
+      <option value="12">12%</option>
+      <option value="18">18%</option>
+      <option value="28">28%</option>
+    </select>
+
+    <div class="results">
+      <div class="card">
+        <b>Actual</b>
+        Rs.<span id="actual">0.00</span>
+      </div>
+      <div class="card">
+        <b>GST</b>
+        Rs.<span id="gstAmt">0.00</span>
+      </div>
+      <div class="card">
+        <b>Total</b>
+        Rs.<span id="total">0.00</span>
+      </div>
+    </div>
+
+    <button id="reset">Reset</button>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      function calculateGST() {
+        var amount = parseFloat($("#amount").val());
+        var gst = parseFloat($("#gst").val());
+
+        if (!isNaN(amount) && !isNaN(gst)) {
+          var gstAmount = (amount * gst) / 100;
+          var total = amount + gstAmount;
+
+          $("#actual").text(amount.toFixed(2));
+          $("#gstAmt").text(gstAmount.toFixed(2));
+          $("#total").text(total.toFixed(2));
+        }
+      }
+
+      $("#amount, #gst").on("input change", calculateGST);
+
+      $("#reset").click(function() {
+        $("#amount").val('');
+        $("#gst").val('');
+        $("#actual, #gstAmt, #total").text('0.00');
+      });
+    });
+  </script>
+
+</body>
+</html>
